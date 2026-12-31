@@ -10,6 +10,8 @@ data: 28/12/2026
 
 notas:
 - 
+Gerente:
+
 6.3287.6.912 28/12/2026
 -----------------------
 a) Cadastro de Usuários: passa a ser obrigatório informar pelo menos um cargo ao
@@ -332,3 +334,239 @@ i) Departamentos IVA: o departamento do CST 620 gravado antes com redução, IBS
    Estorno que referencia essa NF-e não contam a nota junto com a venda; as
    exportações de estoque Shell e Ipiranga também não contam a nota junto com a
    venda;
+
+PDV:
+6.3287.6.607 28/12/2026
+-----------------------
+a) Fechamento do caixa e do turno: o pagamento da maquineta de abastecimento
+   já vendido com outro pagamento não bloqueia mais nem pergunta nada; o
+   sistema o resolve e registra na auditoria;
+b) Pagamento da maquineta de abastecimento já vendido: quando a venda tem um
+   cartão ou PIX digitado sem NSU nem autorização e do mesmo valor, o
+   pagamento é vinculado à venda, mesmo lançado em outra forma ou
+   administradora, e a auditoria mostra as duas;
+c) Pagamento da maquineta de abastecimento já vendido: nos demais casos o
+   pagamento é encerrado pelo sistema, e a auditoria mostra a venda, as formas
+   de pagamento dela e os dados do pagamento da maquineta; a venda e a
+   prestação do caixa não mudam;
+d) Cancelamento da venda: o pagamento da maquineta encerrado pelo sistema
+   volta a PAGO NA MAQUINETA, com o abastecimento reservado para ele;
+
+6.3287.6.606 27/12/2026
+-----------------------
+a) Aviso de disco quase cheio: com menos de 2 GB livres no disco do PDV ou do
+   banco Caixa do mesmo computador, o PDV avisa na central de notificações e,
+   na tela de vendas, com um cartão que não interrompe a venda, no máximo uma
+   vez por hora;
+b) Aviso de disco quase cheio: enquanto durar, a retaguarda recebe uma
+   notificação por dia, para o Proprietário, o Gerente Operacional e os super
+   usuários;
+c) O espaço livre e o tamanho do disco passam a ser registrados no log na
+   abertura do PDV;
+
+6.3287.6.605 27/12/2026
+-----------------------
+a) NF-e com combustível de ICMS monofásico (CST 61): os dados adicionais
+   voltam a trazer a frase do Convênio ICMS 199/2022, com ou sem cupom
+   referenciado;
+
+6.3287.6.604 27/12/2026
+-----------------------
+a) TEF por troca de arquivos sem prazo: o PDV deixa de avisar sobre a
+   descontinuação, de bloquear as transações e de pedir a contrassenha de
+   prorrogação; a integração continua funcionando normalmente, sem data para
+   acabar;
+b) TEF por troca de arquivos: o Comercial da ACS deixa de receber o e-mail da
+   prorrogação, que não existe mais;
+
+6.3287.6.603 26/12/2026
+-----------------------
+a) Nova central de notificações: painel lateral na tela principal e janela na
+   tela de vendas, com a mesma lista; substitui o painel de avisos e a lista de
+   avisos da sessão;
+b) Central de notificações: as notificações continuam na lista depois de fechar
+   o sistema: a de um problema fica ativa até ele acabar e segue no histórico
+   por 30 dias; a leitura é de cada usuário, e as ações dos avisos (ver motivo,
+   abrir pasta e abrir as listas) ficam nos botões;
+c) Tela principal: a central aparece sozinha enquanto houver notificação
+   crítica ou de atenção a resolver, mesmo já lida, também na volta da tela
+   de vendas; a barra de status mostra quantas não foram lidas;
+d) Tela de vendas: a central só aparece quando o operador pede, com Ctrl+N ou
+   pela barra de status;
+e) Cartão frota: quando a rede dá desconto numa venda que já tinha o desconto
+   do posto, a gerência passa a ser avisada no Gerente depois da venda
+   concluída; nada é mostrado ao operador;
+f) Ajuste no banco Caixa (NAT 220): novas tabelas NOTIFICACOES_PDV e
+   NOTIFICACOES_PDV_LIDAS;
+
+6.3287.6.602 26/12/2026
+-----------------------
+a) A tributação do CBS/IBS dos itens e dos componentes de produto composto passa
+   a seguir o departamento indicado para o CFOP na aba CFOPs dos Departamentos
+   CBS/IBS do Gerente; sem indicação, nada muda;
+b) Venda para o próprio posto (cliente com o CNPJ da empresa): sai com o CFOP
+   informado na Empresa, aba Fiscal, do Gerente, e com o ICMS, o PIS e a COFINS
+   desse CFOP no departamento fiscal do produto; com o campo em branco, nada
+   muda;
+c) Venda para o próprio posto: quando o cliente é identificado depois dos itens
+   lançados, o CFOP e os tributos dos itens são refeitos;
+d) Venda para o próprio posto: o produto cujo departamento fiscal não tem o CFOP
+   informado é recusado, e a mensagem mostra o departamento e o CFOP a incluir;
+e) Comanda: na venda em NF-e já iniciada, a comanda de outro cliente é recusada
+   quando só uma das duas é do próprio posto, para a nota não misturar os CFOPs;
+f) Ajuste no banco Caixa (NAT 219): tabela DEPARTAMENTOS_IVA_CFOP e campo
+   CFOP_VENDA_PROPRIO_POSTO na EMPRESA;
+
+6.3287.6.601 25/12/2026
+-----------------------
+a) Os produtos CREDITO TRIBUTARIO e DEBITO TRIBUTARIO, exclusivos da Nota de
+   Crédito e da Nota de Débito do IBS/CBS emitidas no Gerente, passam a ser
+   recusados na venda;
+b) Com o esquema da NF-e em Automático, a NF-e e a NFC-e passam a ser
+   emitidas no leiaute da NT 2025.002 v1.60 (pacote de esquemas 010i), exigido
+   pela Sefaz desde 14/12/2026; a atualização do banco do caixa passa ao
+   Automático o leiaute que estava forçado no 010e ou no 010f;
+
+6.3287.6.600 22/12/2026
+-----------------------
+a) Emite Nota [F9]: ao emitir de novo uma nota rejeitada ou sem resposta, o
+   retorno da Sefaz passa a ser gravado na venda da própria nota. Antes, se havia
+   outra venda no caixa depois dela, a situação, o número e a chave da nota iam
+   para a última venda, e a venda da nota continuava como não autorizada;
+
+6.3287.6.599 22/12/2026
+-----------------------
+a) Encerra Caixa: quando há nota fiscal não emitida, a mensagem passa a mostrar
+   o número e a série de cada nota que impede o fechamento, com a situação dela
+   e, na nota não autorizada, o motivo devolvido pela Sefaz;
+b) Encerra Caixa: a mensagem da nota fiscal não emitida passa a orientar como
+   resolver pela tela Emite Nota [F9]: emitir, corrigir e emitir de novo,
+   consultar a nota sem resposta ou excluir, conforme a situação de cada nota;
+
+6.3287.6.598 22/12/2026
+-----------------------
+a) Cliente pessoa jurídica (CNPJ) passa a receber sempre NF-e, qualquer que seja
+   o tipo de documento no cadastro: a NF-e não pode mais referenciar a NFC-e
+   para a empresa aproveitar o crédito do imposto;
+b) Cliente pessoa jurídica com endereço incompleto, antes vendido em NFC-e,
+   passa a precisar do cadastro completo para vender, porque a NF-e exige o
+   endereço;
+c) Id. Cliente do encerramento passa a ser uma tela única, sem as abas Cliente e
+   Cupom, sem o código do cliente, sem a Inscrição Estadual e sem o botão Gerar
+   Linhas: o CPF/CNPJ é o primeiro campo, e Cliente de, Pontuação e Aniversário
+   ficam na mesma tela;
+d) Id. Cliente na venda do consumidor final: o CPF ou CNPJ de cliente cadastrado
+   traz os dados do cadastro e, ao confirmar, o cliente passa a ser o da venda;
+   a empresa passa para NF-e e a pessoa física continua na NFC-e. Sem a troca, o
+   documento do cliente cadastrado não sai no documento fiscal. A regra vale
+   também para o posto que emite somente NF-e;
+e) Id. Cliente: o cliente cadastrado com condições comerciais próprias (preço ou
+   desconto do cliente, formas de pagamento diferentes das do consumidor final,
+   exigência de placa ou cartão) não troca o cliente, e o PDV avisa que ele
+   precisa ser indicado antes de iniciar a venda; a empresa também não troca se
+   for de outro estado, tiver o endereço incompleto, a venda tiver produto sem
+   código da ANP ou pagamento já lançado;
+f) Id. Cliente: depois de uma tentativa de emissão do documento fiscal da venda
+   que não terminou em rejeição (ou que foi rejeitada por duplicidade), o
+   cliente cadastrado não passa mais a ser o cliente da venda, e o PDV orienta a
+   indicá-lo numa nova venda;
+g) Id. Cliente: o CNPJ sem cadastro abre o cadastro de cliente do PDV, com as
+   mesmas condições do consumidor final; o CPF sem cadastro continua só
+   identificando o consumidor na NFC-e;
+h) Id. Cliente: trocar o CPF/CNPJ limpa o nome e o endereço informados para o
+   documento anterior; a placa digitada no Id. Cliente continua editável ao
+   reabrir a tela, e só a placa que veio da venda (cliente, abastecimento, vale
+   ou carta-frete) fica fixa;
+i) Id. Cliente da venda com o consumidor identificado no início (comando I): a
+   tela mostra a identificação dele, travada, em vez de vir vazia;
+j) Id. Cliente da venda com cliente cadastrado: a identificação vem com os dados
+   do cliente e travada; no cliente não nominal, os dados aparecem com o aviso
+   de que só saem no cupom quando o valor exige identificação;
+k) Identificação do consumidor (no início da venda e na venda de valor que exige
+   identificação) passa a aceitar só CPF quando a venda tem documento fiscal (o
+   campo vira CPF, com 11 dígitos), recusa o CPF de cliente cadastrado e orienta
+   a indicar o cliente da venda em Consulta Clientes (F3) ou, no encerramento,
+   pelo Id. Cliente;
+l) Cliente cadastrado inativo ou com o crédito bloqueado: o CPF/CNPJ dele é
+   recusado no Id. Cliente e na identificação do consumidor, com a orientação de
+   regularizar o cadastro na retaguarda;
+m) Cadastro de cliente no PDV: para CNPJ, o tipo de documento fica fixo em Nota
+   e a identificação no cupom fixa em Sim;
+n) Cliente pessoa jurídica marcado para não sair identificado no cupom passa a
+   sair identificado, porque recebe NF-e;
+
+6.3287.6.597 21/12/2026
+-----------------------
+a) Tela de vendas: novo aviso quando um PDV Móvel deste PDV, que se comunicou
+   nas últimas 24 horas, está sem série de NFC-e ou com a série em uso por outro
+   emissor, casos em que as vendas das maquinetas dele são recusadas: um cartão
+   por Móvel, com o que fazer no Gerente; conferido a cada 10 minutos, sem venda
+   em andamento, sai sozinho quando o problema é resolvido ou o Móvel passa 24
+   horas sem se comunicar; fechado pelo operador, só volta quando a tela de
+   vendas é aberta de novo;
+b) Tela de vendas: indicador na barra de status com a quantidade de PDVs Móveis
+   sem emitir, que abre a lista deles (os 6 primeiros e quantos faltam) com o
+   motivo de cada um e o caminho da tela do Gerente;
+
+6.3287.6.596 20/12/2026
+-----------------------
+a) TEF pela CliSiTef com cartão frota: o desconto que a rede do cartão dá na
+   transação passa a entrar na venda; o cartão fica com o valor cobrado pela
+   rede, e o desconto vai para o desconto da venda e para os itens da nota pagos
+   no cartão;
+b) TEF pela CliSiTef com cartão frota: quando o valor enviado ao TEF já tinha
+   desconto do posto (preço do cliente, desconto da venda ou da forma de
+   pagamento) e a rede dá outro desconto, o log do TEF marca o desconto duplo,
+   com o desconto do posto, o da rede e o valor cobrado no cartão, sem aviso ao
+   operador;
+c) TEF pela CliSiTef com cartão frota: o desconto da rede só é aplicado quando
+   fecha com o valor cobrado na transação; o que não fecha fica só no log do
+   TEF, e a venda segue como antes;
+d) Desconto avulso dado depois da aprovação do cartão frota com desconto da rede
+   (ex.: nova tentativa de finalizar depois de uma falha) soma ao desconto da
+   rede, em vez de substituí-lo;
+e) TEF pela CliSiTef com cartão frota: a transação em que a rede devolve o valor
+   recebido menor que o pedido, com o desconto que explica a diferença, deixa de
+   ser desfeita como aprovação parcial;
+
+6.3287.6.595 20/12/2026
+-----------------------
+a) Abastecimentos pendentes: no abastecimento pago no PDV Móvel cuja venda não
+   foi concluída na maquineta, a linha embaixo da lista mostra, em vermelho, a
+   hora, o motivo e o que fazer; a linha passa a ter três linhas, para o texto
+   caber, e a dica dela e a da lista mostram o texto inteiro;
+b) Abastecimentos pendentes: a linha embaixo da lista e a dica do pagamento da
+   maquineta deixam de mostrar o frentista, que já aparece na lista;
+c) Venda cancelada: o pagamento da maquineta que volta a pago sem venda deixa de
+   mostrar o motivo da venda que não concluiu antes dela;
+
+6.3287.6.594 19/12/2026
+-----------------------
+a) Notas Fiscais do PDV (F9): a venda da nota entra na prestação na forma de
+   pagamento escolhida, e não mais sempre em dinheiro; cartão de crédito, cartão
+   de débito, PIX e transferência/carteira digital são lançados com a
+   administradora da nota, que passa a ser obrigatória, e o depósito bancário
+   vai para o depósito da prestação;
+b) Notas Fiscais do PDV (F9): novas formas Dinheiro/Crédito e Dinheiro/Débito,
+   com o valor de cada parte informado ao gravar a nota; a NF-e sai com as duas
+   formas de pagamento;
+c) Notas Fiscais do PDV (F9): nova forma Convênio, com o número do vale, a placa
+   e o odômetro informados ao gravar a nota e as mesmas validações de cliente e
+   de limite da venda no convênio;
+d) Notas Fiscais do PDV (F9): saem do pagamento as formas Cheque, Crédito Loja,
+   Boleto e Cashback; o cartão de crédito ganha o campo do número de parcelas;
+e) Notas Fiscais do PDV (F9): na nota com desconto, a prestação recebe o valor
+   já com o desconto;
+f) Notas Fiscais do PDV (F9): o PIX sai na NF-e como PIX estático (código 20),
+   já que a nota não faz o PIX pela integração; a administradora do PIX e da
+   carteira digital não pode ser integrada;
+g) Notas Fiscais do PDV (F9): com o livro caixa, o encerramento do caixa lança
+   no livro as vendas da nota pagas em depósito, por operador, na conta padrão
+   de Depósito Bancário; a nota só aceita Depósito quando essa conta padrão
+   aplica numa conta de banco;
+h) Notas Fiscais do PDV (F9): a lista de administradoras do pagamento mostra só as
+   ativas do tipo da forma escolhida (crédito, débito, PIX ou carteira digital);
+   ao trocar a forma, a administradora que deixa de servir é retirada;
+i) Notas Fiscais do PDV (F9): ao gravar a nota, os valores do pagamento misto e
+   os dados do vale do convênio são pedidos antes da confirmação da
+   finalização, que passa a mostrar o pagamento informado;

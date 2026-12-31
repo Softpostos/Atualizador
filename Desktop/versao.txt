@@ -1,0 +1,334 @@
+Gerente:
+Versão: 912
+NAT: 338
+
+PDV:
+Versão: 607
+NAT: 220
+
+data: 28/12/2026
+
+notas:
+- 
+6.3287.6.912 28/12/2026
+-----------------------
+a) Cadastro de Usuários: passa a ser obrigatório informar pelo menos um cargo ao
+   salvar o usuário; a troca de senha continua sem exigir o cargo;
+b) Cadastro de Usuários: quem tem permissão para incluir ou alterar usuários
+   informa o cargo de quem ainda não tem; o cargo já informado continua sendo
+   alterado só pelo super usuário;
+c) Cadastro de Usuários: com a pesquisa sem resultado, os botões da senha não
+   iniciam mais a inclusão de um usuário;
+
+6.3287.6.911 27/12/2026
+-----------------------
+a) Conciliação do extrato bancário: nova aba Recebimento de Convênio, para
+   vincular o crédito do extrato a uma ou mais faturas de convênio em aberto e
+   quitá-las como depósito bancário já conciliado;
+b) Recebimento de Convênio: a diferença entre o crédito e as faturas, dentro da
+   tolerância, é lançada como juros ou desconto;
+c) Recebimento de Convênio: o crédito é vinculado automaticamente quando há uma
+   única fatura compatível;
+d) Conciliação do extrato bancário: o crédito das abas Outros e Recebimento de
+   Cartão pode ser transferido para Convênios e devolvido;
+e) Regras de conciliação: nova operação Recebimento de Convênio, também no
+   desagrupamento de lançamentos;
+f) Recebimento de Convênio: a conclusão respeita a permissão de quitar faturas
+   na empresa da fatura e o limite de conciliações de pagamento pendentes, como
+   no Controle de Faturas;
+g) Conciliação do extrato bancário: tela reorganizada, com os resumos na
+   largura toda, as abas acima das grades e os botões em uma barra no rodapé;
+h) Recebimento de Cartão e Pagamento de Fornecedor: com dois lançamentos iguais
+   e um só documento compatível, só um deles aparece vinculado; o outro fica
+   pendente;
+i) Recebimento de Cartão e Pagamento de Fornecedor: ao desvincular um
+   lançamento e escolher outro documento, a conclusão baixa o escolhido, e não
+   mais o original;
+j) Recebimento de Cartão e Pagamento de Fornecedor: a conclusão confere o caixa
+   da gerência na empresa de cada documento a baixar; documento já quitado não
+   reabre o caixa;
+k) Recebimento de Cartão e Pagamento de Fornecedor: lançamento já conciliado e
+   sem documento na tela não impede mais a conclusão dos novos vínculos da aba;
+l) Controle de Faturas: o estorno da baixa e a exclusão da fatura quitada pela
+   conciliação devolvem o crédito do extrato para a conciliação
+   (banco Síntese 338);
+
+6.3287.6.910 27/12/2026
+-----------------------
+a) Cadastro de Produtos: ao salvar uma promoção Shell Select ou BR Mania sem
+   componentes, a montagem automática inclui somente os produtos ativos na
+   empresa;
+b) Montagem automática da promoção: opção que ficar com um único produto ativo
+   entra como componente fixo, e a quantidade de opcionais do produto
+   acompanha as opções montadas;
+c) Montagem automática da promoção: se algum item da promoção ficar sem
+   produto ativo, o sistema avisa para conferir os componentes;
+
+6.3287.6.909 27/12/2026
+-----------------------
+a) Compra de Combustíveis: a importação do XML da NF-e preenche o percentual
+   de biodiesel no cadastro do combustível; se já houver outro percentual,
+   pergunta antes de trocar;
+b) Compra de Combustíveis: a importação do XML da NF-e preenche a origem do
+   combustível (UF, nacional ou importado e percentual) da empresa; se já
+   houver outra origem, pergunta antes de trocar;
+c) Origem do combustível na nota: diferença de até 0,01 na soma de 100% é
+   acertada na maior origem; se a origem não atender às regras do cadastro, o
+   sistema avisa e mantém a cadastrada;
+
+6.3287.6.908 27/12/2026
+-----------------------
+a) NF-e com combustível de ICMS monofásico (CST 61): os dados adicionais
+   voltam a trazer a frase do Convênio ICMS 199/2022, com ou sem cupom
+   referenciado;
+
+6.3287.6.907 27/12/2026
+-----------------------
+a) Nova notificação mensal na central: a empresa com PDV ativo no TEF por
+   troca de arquivos passa a ser lembrada de que a integração TEF via API é a
+   recomendada pela ACS;
+b) Lembrete do TEF: conta no sino e abre a central na entrada até ser lido;
+   depois, só volta no mês seguinte, e não volta mais quando nenhum PDV
+   ativo da empresa usar a troca de arquivos;
+c) Lembrete do TEF: recebem os usuários com o cargo Proprietário, Gerente
+   Operacional ou Gerente Financeiro; sem ninguém com esses cargos na empresa,
+   recebem os super usuários;
+
+6.3287.6.906 27/12/2026
+-----------------------
+a) Dicas: o atalho de teclado deixa de aparecer duas vezes na dica dos botões;
+b) Cadastro de Clientes: em 1366x768, a janela abre dentro da área das janelas,
+   com barra de rolagem, e as abas Consulta e Detalhe ficam visíveis;
+c) Vales de Funcionário (Caixa da Gerência): na aba Consulta, o botão de seleção
+   do Operador deixa de ficar cortado na borda;
+d) Tela principal: com a janela estreita, o sino das notificações e o botão do
+   dashboard continuam visíveis na faixa de boas-vindas;
+
+6.3287.6.905 26/12/2026
+-----------------------
+a) Nova central de notificações, aberta pelo sino da tela principal: substitui
+   o painel de avisos do sino e a seção de avisos do dashboard, com os mesmos
+   avisos e a mesma tela aberta pelo clique em cada um;
+b) Central de notificações: cada notificação mostra o nível, a data e a hora e
+   a origem, pode ser marcada como lida uma a uma ou todas de uma vez, e há o
+   filtro das não lidas; o número do sino conta só as não lidas do usuário na
+   empresa;
+c) Central de notificações: o aviso de um problema fica ativo até o problema
+   acabar, com o crítico em destaque mesmo depois de lido; as notificações
+   lidas e as resolvidas ficam no histórico por 30 dias;
+d) Central de notificações: ao entrar no sistema ou trocar de usuário ou
+   empresa, abre sozinha se houver notificação crítica ou de atenção a
+   resolver, mesmo já lida; só com informativas ou resolvidas, abre pelo sino;
+e) Nova notificação do desconto duplo no cartão frota: avisa quando a rede do
+   cartão deu desconto numa venda que já tinha o desconto do posto, com o PDV,
+   a venda, a administradora e os valores; o clique abre a consulta da venda;
+f) Cadastro de Usuários: novo campo Cargos na aba Geral, com um ou mais cargos
+   por usuário (Proprietário, Gerente Operacional, Gerente Financeiro,
+   Caixa/Frentista e Outro), que define quem recebe cada notificação; só o
+   super usuário altera, e as permissões não mudam;
+g) Ajuste no banco Síntese (NAT 337): nova tabela USUARIOS_CARGOS e novos
+   campos na tabela NOTIFICACOES;
+
+6.3287.6.904 26/12/2026
+-----------------------
+a) Departamentos CBS/IBS: nova aba CFOPs, para indicar o departamento a usar em
+   cada CFOP. No item da nota fiscal, nos itens por cupom, na fatura e na
+   compra, o CST, a classificação tributária, as alíquotas e as reduções do
+   CBS/IBS passam a ser os do departamento indicado; com a lista vazia, nada
+   muda;
+b) Departamentos CBS/IBS: o código e a descrição do departamento ficam sempre
+   visíveis, acima das abas Dados e CFOPs;
+c) Departamentos CBS/IBS: o botão Replicar, da aba CFOPs, copia a lista para
+   outros departamentos e outras empresas e pede confirmação antes de substituir
+   um CFOP já indicado; ao incluir um departamento, o sistema oferece a cópia da
+   lista de outro, e a empresa nova já recebe as listas junto com os
+   departamentos;
+d) Departamentos CBS/IBS: o departamento indicado na aba CFOPs de outro não pode
+   ser excluído, e a mensagem mostra onde ele é usado;
+e) Item da nota fiscal: ao trocar o CFOP, a tributação do CBS/IBS é atualizada
+   junto;
+f) Empresa, aba Fiscal: novo campo CFOP da venda para o próprio posto, usado
+   pelo PDV e pelo PDV Móvel quando o cliente tem o CNPJ da empresa; ao
+   alterar o campo, o sistema mostra os departamentos fiscais com produtos
+   ativos que ainda não têm esse CFOP. Em branco, nada muda;
+g) O recálculo dos tributos das vendas usa a lista de CFOPs do departamento e
+   mantém o CFOP da venda para o próprio posto;
+h) A exportação e a importação dos dados do sistema passam a levar a lista de
+   CFOPs dos departamentos CBS/IBS e o CFOP da venda para o próprio posto;
+i) Ajuste no banco Síntese (NAT 336): tabela DEPARTAMENTOS_IVA_CFOP e campo
+   CFOP_VENDA_PROPRIO_POSTO na EMPRESA;
+
+6.3287.6.903 26/12/2026
+-----------------------
+a) Vale Funcionário: a exclusão de vale quitado passa a exigir a permissão de
+   estornar baixa também quando a empresa não usa autorização temporária;
+b) Vale Funcionário: a recusa da exclusão de vale quitado passa a listar os
+   caixas da gerência do vale e a orientar o que fazer para excluir;
+c) Vale Funcionário: na exclusão, a pergunta para desbloquear o livro caixa
+   passa a vir só depois da confirmação;
+
+6.3287.6.902 26/12/2026
+-----------------------
+   Contas a Pagar: corrigido o erro ao modificar a parcela de concessionária com
+   valor zerado em banco de dados PostgreSQL, que deixava de gravar os dados da
+   aba Concessionário;
+
+6.3287.6.901 26/12/2026
+-----------------------
+   Ajuste no banco Síntese (NAT 335): tabelas NOTIFICACOES e NOTIFICACOES_TOKEN,
+   que guardam as notificações do aplicativo Mobile e os aparelhos que as
+   recebem;
+
+6.3287.6.900 25/12/2026
+-----------------------
+a) CT-e: o IBS e a CBS passam a ser somados ao valor total do documento fiscal
+   (vTotDFe) só nas emissões a partir de 01/03/2027, início da cobrança,
+   evitando a rejeição 365 em janeiro e fevereiro (NT 2027.001);
+b) Conhecimentos de transporte sem departamento IVA e departamentos IVA novos: a
+   alíquota padrão da CBS passa a ser de 10,4% a partir de 01/01/2027; os
+   departamentos já cadastrados não são alterados;
+
+6.3287.6.899 25/12/2026
+-----------------------
+a) Nas Notas Fiscais, novas finalidades Nota de Crédito, na entrada, e Nota de
+   Débito, na saída, do IBS/CBS, com o tipo da nota escolhido na tela; o item
+   CREDITO TRIBUTARIO ou DEBITO TRIBUTARIO é incluído automaticamente com o
+   total dos produtos e não movimenta estoque;
+b) No item dessas notas, o CST e a classificação do IBS/CBS passam a ser
+   informados na própria tela, com botão de consulta, e, nos tipos que exigem,
+   a chave e o item do documento referenciado e, no ajuste de competência e na
+   transferência de crédito (CST 811 e 800), o mês de apuração;
+c) A aba Devolução das Notas Fiscais passa a se chamar Referência, e a chave da
+   NF-e referenciada passa a valer também para a Nota de Crédito e a Nota de
+   Débito;
+d) Novos produtos CREDITO TRIBUTARIO e DEBITO TRIBUTARIO, de uso exclusivo
+   dessas notas, criados na atualização do banco e enviados aos caixas, com
+   grupo, marca, fornecedor e departamento protegidos contra alteração; no
+   departamento, os CFOPs podem ser incluídos e alterados;
+e) Na Nota de Crédito e na Nota de Débito, o item técnico sugere o CFOP do seu
+   departamento e o CST e a classificação do IBS/CBS conforme o tipo da nota, a
+   nota com o Total dos Produtos zerado é recusada e a Nota de Crédito de
+   retorno por recusa (tipos 03 e 06) exige no item o CFOP de devolução da
+   operação original; o item técnico não exige o NCM na tabela do IBPT nem o
+   CFOP ativo e calcula sozinho a base do IBS/CBS;
+f) A Nota de Crédito e a Nota de Débito passam a ser conferidas antes do envio
+   pelas regras da NT 2025.002, com a orientação do que corrigir; a
+   transferência de crédito na sucessão passa a ser feita só pela Nota de
+   Débito, evitando a rejeição 1133; os tipos 03 e 08 da Nota de Débito,
+   bloqueados pela Sefaz (rejeição 1289), saem da lista, e a transferência de
+   crédito passa a levar a competência de apuração (NT 2025.002 v1.60);
+g) Ajuste no banco Síntese (NAT 334): produtos CREDITO TRIBUTARIO e DEBITO
+   TRIBUTARIO com seus cadastros, e colunas do tipo da Nota de Crédito ou de
+   Débito, do documento referenciado no item e da competência de apuração;
+h) Com o Leiaute do Xml da NF-e / NFC-e em Automático, a NF-e e a NFC-e
+   passam a ser emitidas no leiaute da NT 2025.002 v1.60 (pacote de esquemas
+   010i), exigido pela Sefaz desde 14/12/2026; o parâmetro ganha a opção
+   Novo (010i), e o Anterior (010e) e o Interm. (010f) continuam forçando o
+   leiaute; a atualização do banco passa ao Automático as empresas que
+   estavam forçadas no 010e ou no 010f, e os caixas recebem o valor pelo
+   Sinapse; com o leiaute forçado no 010e ou no 010f, a Nota de Débito de
+   transferência de crédito (tipos 01 e 05) é recusada ao salvar e ao
+   emitir;
+i) No item da nota fiscal, o OK passa a calcular a base do IBS/CBS quando ela
+   não foi preenchida, sem exigir a passagem pelo campo, e a base negativa
+   passa a ser recusada;
+j) Na Nota de Crédito e na Nota de Débito, o Total dos Produtos com mais de
+   duas casas decimais (o ponto de milhar digitado vira vírgula) passa a ser
+   recusado, em vez de arredondado, e o total acima de R$ 9.999.999,00 passa a
+   ser recusado com mensagem clara;
+
+6.3287.6.898 22/12/2026
+-----------------------
+a) Notas fiscais: a Nota de Estorno de entrada e a Nota Complementar de saída
+   passam a listar também a NF-e emitida na venda do PDV; antes só apareciam
+   as notas registradas no Gerente. No estorno, os itens, valores e impostos
+   são os da NF-e original;
+b) Nota de Estorno da NF-e emitida na venda não altera mais o saldo do
+   estoque: quem altera é a venda, no lançamento e no cancelamento;
+c) Nota Complementar aceita o CFOP de venda da nota original; antes era
+   recusada com a mensagem de que o CFOP de venda só é permitido para
+   acobertamento;
+d) Seleção da nota no Estorno e na Complementar: o valor do item passa a ser o
+   unitário, e o total da linha deixa de multiplicar o total do item pela
+   quantidade;
+
+6.3287.6.897 22/12/2026
+-----------------------
+a) Cadastro de clientes: pessoa jurídica passa a ter sempre Nota como documento
+   fiscal e Sim em Nomina Cupom; as duas escolhas ficam só para pessoa física;
+b) Ao atualizar o banco, os clientes pessoa jurídica cadastrados com Cupom
+   passam para Nota, e os marcados para não nominar o cupom passam a nominar;
+
+6.3287.6.896 21/12/2026
+-----------------------
+a) Cadastro de Pontos de Venda, aba PDVs Móveis: nova coluna Situação, que marca
+   "Sem série: não emite" no Móvel sem série de NFC-e de um PDV que emite NFC-e,
+   e "Linha antiga?" na linha parada há mais de 24 horas, da mesma pasta de um
+   Móvel sem série que se comunicou depois dela, como acontece depois de
+   renomear o computador do PDV com uma versão anterior;
+b) Cadastro de Pontos de Venda, aba PDVs Móveis: com Móvel sem série, um aviso
+   embaixo da grade explica que as vendas das maquinetas dele são recusadas e o
+   que fazer: em Modificar, informar a série ou desativar a linha antiga, cuja
+   série passa ao Móvel novo na comunicação seguinte;
+c) Cadastro de Pontos de Venda, aba PDVs Móveis: Gravar séries deixa de ser
+   barrado por série que continua 0 (Móvel sem série de NFC-e ou de NF-e), que
+   fazia aparecer "A nova série ... é inválida" numa série que não foi alterada;
+d) Cadastro de Pontos de Venda, aba PDVs Móveis: a coluna Identificação fica
+   mais larga, para mostrar o número da instância no fim do nome, as colunas
+   passam a poder ser redimensionadas, e os títulos das séries passam a "Série
+   cupom" e "Série nota";
+
+6.3287.6.895 20/12/2026
+-----------------------
+a) CT-e: o valor total do documento fiscal (vTotDFe) passa a ser enviado em todo
+   conhecimento, também quando o CST da CBS/IBS não é tributado, como exige a NT
+   2026.004;
+b) CT-e: a empresa do Simples Nacional passa a enviar o grupo do Simples
+   (gTribSN), com a alíquota efetiva e o valor do IBS e da CBS calculados sobre
+   o total da prestação, e deixa de enviar o grupo da CBS/IBS do regime normal;
+   no Simples com excesso de sublimite vai só a CBS do Simples, e a alíquota da
+   CBS do regime normal fica zerada, como exige a NT 2026.005; o conhecimento do
+   sublimite gravado com CBS diferente de zero é barrado na transmissão até ser
+   corrigido;
+c) CT-e: sem departamento IVA, as alíquotas padrão do IBS seguem o ano da data
+   de emissão do conhecimento: em 2026, 0,1% estadual e 0% municipal; a partir
+   de 2027, 0,05% estadual e 0,05% municipal. O conhecimento emitido em 2026 e
+   transmitido em 2027 continua com as regras de 2026. As alíquotas padrão
+   passam a valer para todo CST tributado, não só para o 000;
+d) CT-e: a partir das emissões de 2027 o valor total do documento fiscal passa a
+   somar o IBS e a CBS ao total da prestação; em 2026 continua igual ao total da
+   prestação;
+e) Conhecimentos: o conhecimento passa a ter um departamento IVA, que preenche o
+   CST, a classificação tributária, as alíquotas e as reduções da CBS/IBS e as
+   alíquotas do Simples Nacional; ao escolher um departamento de CST tributado,
+   a base já digitada é mantida; os departamentos do CST 620, monofásico, não
+   aparecem na lista;
+f) Parâmetros: novo departamento IVA padrão do CT-e, que já vem no conhecimento
+   novo e não lista os departamentos do CST 620; sai a opção Gerar CBS/IBS para
+   CT-e, porque o CST, a classificação tributária e o valor total do documento
+   passam a ir em todo CT-e;
+g) Departamentos IVA: novas alíquotas efetivas do IBS e da CBS do Simples
+   Nacional, que ficam ocultas e zeradas no CST 620 da tributação monofásica; o
+   departamento novo já vem com as alíquotas do ano corrente;
+h) Exportação e importação de dados do sistema: passam a levar as alíquotas do
+   Simples Nacional do departamento IVA e o departamento IVA padrão do CT-e; o
+   arquivo de versão anterior é importado com as alíquotas do Simples zeradas;
+i) Departamentos IVA: o departamento do CST 620 gravado antes com redução, IBS
+   municipal ou alíquotas do Simples, que ficam ocultos nesse CST, passa a ser
+   gravado com eles zerados, em vez de dar erro na validação;
+
+6.3287.6.894 19/12/2026
+-----------------------
+   Notas Fiscais de Saída: o pagamento da nota passa a oferecer PIX Estático
+   (20) e Pagamento Posterior (91), que a nota fiscal do PDV (F9) grava no PIX e no
+   convênio; antes, essas notas apareciam com o pagamento em branco;
+
+6.3287.6.893 16/12/2026
+-----------------------
+   Notas Fiscais de Saída: a NF-e emitida na venda do PDV pelo documento fiscal
+   do cliente passa a aparecer na lista, só para consulta, com a reimpressão do
+   DANFE e o envio por e-mail; ao tentar alterar, o Gerente avisa que o
+   cancelamento é feito pela venda no PDV; o ICMS das saídas do SPED e a Nota de
+   Estorno que referencia essa NF-e não contam a nota junto com a venda; as
+   exportações de estoque Shell e Ipiranga também não contam a nota junto com a
+   venda;
